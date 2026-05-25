@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+
+
+  /* -- Colors ----------------------------------- */
+  --color-primary:           #0F172A;
+  --color-primary-dark:      #020617;
+  --color-primary-container: #1E293B;
+  --color-newsprint:         #F8FAFC;
+  --color-surface:           #F8FAFC;
+  --color-surface-container: #F1F5F9;
+  --color-surface-highest:   #ffffff;
+  --color-surface-dim:       #E2E8F0;
+  --color-on-surface:        #0F172A;
+  --color-background:        #F8FAFC;
+  --color-foreground:        #0F172A;
+
+  /* -- Fonts ------------------------------------  */
+  --font-urdu:    "Inter", sans-serif;
+  --font-english: "Inter", sans-serif;
+  --font-sans:    "Inter", sans-serif;
+
+  /* -- Font Sizes -------------------------------  */
+  --font-size-display-lg:  48px;
+  --font-size-headline-lg: 36px;
+  --font-size-headline-md: 28px;
+  --font-size-body-lg:     24px;
+  --font-size-ui-label:    18px;
+
+  /* -- Misc -------------------------------------  */
+  --radius-sm:      0.125rem;
+  --shadow-ambient: 0 24px 48px -12px rgba(29, 28, 23, 0.06);
+}
+
+/* -- Base -------------------------------------------------------------------- */
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* -- Font Helpers ------------------------------------------------------------ */
+.font-urdu,
+.urdu-text {
+  font-family: var(--font-sans);
+}
+
+.font-english,
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* -- Global Scrollbar -------------------------------------------------------- */
+::-webkit-scrollbar       { width: 8px; }
+::-webkit-scrollbar-track { background: #F8FAFC; }
+::-webkit-scrollbar-thumb { background: #0F172A; border-radius: 0; }
+
+/* -- Prose Heading Overrides (TipTap Editor & Articles) ---------------------- */
+.prose h1 {
+  font-size: 36px !important;
+  font-weight: 900 !important;
+  line-height: 1.4 !important;
+  color: #020617 !important;
+  margin-top: 1.5em !important;
+  margin-bottom: 0.5em !important;
+}
+
+.prose h2 {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+  color: #0F172A !important;
+  margin-top: 1.25em !important;
+  margin-bottom: 0.5em !important;
+}
+
+.prose h3 {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.6 !important;
+  color: #0F172A !important;
+  margin-top: 1em !important;
+  margin-bottom: 0.5em !important;
+}
+
+.prose strong {
+  font-weight: 900 !important;
+  color: #000 !important;
+}
+
+/* -- No Scrollbar ------------------------------------------------------------ */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* -- Custom Thin Scrollbar (sidebar) ---------------------------------------- */
+.custom-scrollbar::-webkit-scrollbar       { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #E2E8F0; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #0F172A; border-radius: 10px; }
+/* -- Nuclear Interaction Shield ---------------------------------------------- */
+.nuclear-top {
+  position: relative !important;
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
+}
+
+/* Force children to be interactive too */
+.nuclear-top * {
+  pointer-events: auto !important;
+}
+
+@keyframes shrink {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+/* -- YouTube Style Skeleton Shimmer OVERRIDE -- */
+.animate-pulse {
+  background: linear-gradient(90deg, #e5e1da 25%, #fef9f1 50%, #e5e1da 75%) !important;
+  background-size: 200% 100% !important;
+  animation: shimmer 1.5s infinite linear !important;
+  opacity: 1 !important; /* Override origin fade */
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* -- TipTap Media Handling --------------------------------------------------- */
+.tiptap-media {
+  max-width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin: 1.5rem auto;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.tiptap iframe {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16/9 !important;
+}

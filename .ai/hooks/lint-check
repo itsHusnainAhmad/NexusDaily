@@ -1,0 +1,6 @@
+#!/bin/sh
+# .ai/hooks/lint-check
+# Runs ESLint and Prettier checks
+
+echo "Running lint-check..."
+npx eslint . --ext .ts,.tsx

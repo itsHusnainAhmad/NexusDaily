@@ -1,0 +1,9 @@
+{
+  "ai_rules": {
+    "style": "broadsheet",
+    "primary_language": "ur",
+    "mindu_font": "24px",
+    "securityforced": true,
+    "no_lines_rule": true
+  }
+}

@@ -1,0 +1,22 @@
+# Secrets — NEVER COMMIT
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+.next/
+out/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Debug
+npm-debug.log*
+*.log
+
+# IDE
+.idea/
+.vscode/settings.json

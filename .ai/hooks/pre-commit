@@ -1,0 +1,8 @@
+#!/bin/sh
+# .ai/hooks/pre-commit
+# Automatically runs before commits to ensure code quality
+
+echo "Running pre-commit checks..."
+npm run lint || exit 1
+npm test || exit 1
+echo "Pre-commit checks passed! 🚀"

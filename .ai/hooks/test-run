@@ -1,0 +1,6 @@
+#!/bin/sh
+# .ai/hooks/test-run
+# Runs the Jest test suite
+
+echo "Running tests..."
+npm test
